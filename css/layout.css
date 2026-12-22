@@ -1,0 +1,1560 @@
+/* =============================================================
+   layout.css — Pagina per l'esame orale di Giovanni Fabrizi
+
+   Stile editoriale chiaro e pulito (ispirato alla palette bosco/salvia
+   e terracotta dei siti di riferimento, senza effetti artificiali).
+   Funziona completamente offline con font di sistema.
+
+   Indice del file:
+   1.  Variabili: vedi variables.css
+   2.  Reset e stili base
+   3.  Tipografia ed etichette
+   4.  Barra superiore e pulsante Menu
+   5.  Barra laterale (drawer) e overlay
+   6.  Sezioni e layout generali (incluso layout sticky)
+   7.  Copertina e scheda rapida
+   8.  Componenti (timeline, schede progetto, tag, details)
+   9.  Segnaposto immagini, loghi e link
+   10. Fascia futuro e footer
+   11. Media query responsive
+   12. Movimento ridotto e stampa
+   ============================================================= */
+
+
+/* =============================================================
+   2. RESET E STILI BASE
+   ============================================================= */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  /* 17px di base per buona leggibilità anche a distanza su proiettore */
+  font-size: 106.25%;
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--topbar-height) + 20px);
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  line-height: 1.65;
+  overflow-wrap: break-word;
+}
+
+/* Classe applicata da script.js mentre il menu laterale è aperto */
+body.is-locked {
+  overflow: hidden;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: var(--color-accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+a:hover {
+  color: var(--color-terracotta);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-terracotta);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+
+[tabindex="-1"]:focus {
+  outline: none;
+}
+
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 16px;
+  z-index: 100;
+  padding: 8px 14px;
+  background: var(--color-surface);
+  color: var(--color-text);
+  border: 1px solid var(--color-accent);
+  border-radius: var(--radius-sm);
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
+
+/* =============================================================
+   3. TIPOGRAFIA ED ETICHETTE
+   ============================================================= */
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  color: var(--color-text);
+  line-height: 1.2;
+}
+
+h1 {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(2.5rem, 5.5vw, 4rem);
+  letter-spacing: -0.015em;
+}
+
+h2 {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(1.9rem, 3.6vw, 2.55rem);
+  letter-spacing: -0.01em;
+}
+
+h3 {
+  font-size: 1.25rem;
+  font-weight: 650;
+  margin-bottom: 0.75rem;
+}
+
+.h3-serif {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: 1.6rem;
+}
+
+h4 {
+  font-size: 1.05rem;
+  font-weight: 650;
+  margin-bottom: 0.45rem;
+}
+
+p {
+  margin: 0 0 1em;
+  max-width: 66ch;
+}
+
+p:last-child {
+  margin-bottom: 0;
+}
+
+.lead {
+  font-size: 1.12rem;
+  color: var(--color-muted);
+  max-width: 58ch;
+}
+
+/* Etichetta sopra i titoli con piccolo trattino terracotta */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 0 0 0.6rem;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--color-terracotta);
+}
+
+.eyebrow::before {
+  content: "";
+  width: 18px;
+  height: 2px;
+  border-radius: 2px;
+  background-color: var(--color-terracotta);
+  flex-shrink: 0;
+}
+
+.note {
+  color: var(--color-muted);
+  font-size: 0.94rem;
+}
+
+.task__note {
+  font-size: 0.88rem;
+  color: var(--color-muted);
+}
+
+code {
+  font-family: var(--font-mono);
+  font-size: 0.86em;
+  padding: 0.1em 0.35em;
+  background: var(--color-surface-alt);
+  border-radius: 4px;
+}
+
+kbd {
+  font-family: var(--font-mono);
+  font-size: 0.82em;
+  padding: 0.08em 0.4em;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 4px;
+  background: var(--color-bg);
+}
+
+
+/* =============================================================
+   4. BARRA SUPERIORE E PULSANTE MENU
+   ============================================================= */
+.topbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 30;
+  height: var(--topbar-height);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0 22px;
+  background-color: var(--color-bg);   /* tinta unita: niente effetto vetro */
+  border-bottom: 1px solid var(--color-border);
+}
+
+.menu-toggle,
+.sidebar__close {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--color-text);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  transition: border-color var(--duration) ease, color var(--duration) ease;
+}
+
+.menu-toggle:hover,
+.sidebar__close:hover {
+  color: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
+.menu-toggle svg,
+.sidebar__close svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.topbar__current {
+  margin: 0;
+  max-width: none;
+  min-width: 0;
+  font-size: 0.88rem;
+  color: var(--color-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.topbar__current [data-current-section] {
+  color: var(--color-text);
+  font-weight: 600;
+}
+
+
+/* =============================================================
+   5. BARRA LATERALE (DRAWER) E OVERLAY
+   ============================================================= */
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  background-color: rgba(30, 38, 32, 0.36);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--duration) ease, visibility 0s linear var(--duration);
+}
+
+.overlay.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity var(--duration) ease;
+}
+
+.sidebar {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 50;
+  width: min(var(--sidebar-width), 88vw);
+  display: flex;
+  flex-direction: column;
+  padding: 14px 20px 24px;
+  overflow-y: auto;
+  background-color: var(--color-surface);
+  border-right: 1px solid var(--color-border);
+  transform: translateX(-100%);
+  visibility: hidden;
+  transition: transform var(--duration) ease, visibility 0s linear var(--duration);
+}
+
+.sidebar.is-open {
+  transform: translateX(0);
+  visibility: visible;
+  transition: transform var(--duration) ease;
+}
+
+.sidebar__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 14px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.sidebar__title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.3rem;
+}
+
+.sidebar__nav {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+}
+
+.sidebar__link {
+  display: grid;
+  grid-template-columns: 2.1rem 1fr;
+  align-items: baseline;
+  padding: 11px 12px;
+  color: var(--color-text);
+  text-decoration: none;
+  border-left: 3px solid transparent;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  transition: background-color var(--duration) ease, color var(--duration) ease;
+}
+
+.sidebar__link:hover {
+  background-color: var(--color-bg);
+  color: var(--color-accent);
+}
+
+.sidebar__num {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--color-muted);
+}
+
+.sidebar__link.is-active {
+  border-left-color: var(--color-terracotta);
+  background-color: var(--color-accent-soft);
+  color: var(--color-accent-dark);
+  font-weight: 600;
+}
+
+.sidebar__link.is-active .sidebar__num {
+  color: var(--color-terracotta);
+}
+
+.sidebar__footer {
+  margin: auto 0 0;
+  padding-top: 16px;
+  border-top: 1px solid var(--color-border);
+  font-size: 0.84rem;
+  color: var(--color-muted);
+}
+
+
+/* =============================================================
+   6. SEZIONI E LAYOUT GENERALE
+   ============================================================= */
+main {
+  padding-top: var(--topbar-height);
+}
+
+.container {
+  width: 100%;
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.section {
+  padding: 80px 0;
+  border-top: 1px solid var(--color-border);
+}
+
+.section__head {
+  margin-bottom: 42px;
+}
+
+.section__head h2 {
+  margin-bottom: 14px;
+}
+
+.block {
+  margin-top: 48px;
+}
+
+.block--ruled {
+  padding-top: 40px;
+  border-top: 1px solid var(--color-border);
+}
+
+.two-col {
+  display: grid;
+  gap: 32px;
+  align-items: start;
+}
+
+/* Layout con colonna dati fissa allo scroll (FSL ed Erasmus) */
+.split-layout {
+  display: grid;
+  gap: 36px;
+  align-items: start;
+}
+
+.split-layout__main {
+  min-width: 0;
+}
+
+
+/* =============================================================
+   7. COPERTINA E SCHEDA RAPIDA
+   ============================================================= */
+.cover {
+  min-height: calc(100vh - var(--topbar-height));
+  display: flex;
+  align-items: center;
+  padding: 56px 0 64px;
+  border-top: none;
+}
+
+.cover__grid {
+  display: grid;
+  gap: 36px;
+  align-items: center;
+}
+
+.cover h1 {
+  margin: 0.15em 0 0.2em;
+}
+
+.cover__subtitle {
+  font-size: 1.18rem;
+  font-weight: 500;
+  color: var(--color-muted);
+  margin-bottom: 20px;
+}
+
+.cover__intro {
+  max-width: 44ch;
+  color: var(--color-text);
+}
+
+.cover__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+/* Pulsanti sobri e puliti */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 18px;
+  font: inherit;
+  font-size: 0.94rem;
+  font-weight: 600;
+  text-decoration: none;
+  border: 1px solid var(--color-accent);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background-color var(--duration) ease, border-color var(--duration) ease, color var(--duration) ease;
+}
+
+.button--sm {
+  padding: 8px 13px;
+  font-size: 0.85rem;
+}
+
+.button--primary {
+  background-color: var(--color-accent);
+  color: #FFFFFF;
+}
+
+.button--primary:hover {
+  background-color: var(--color-accent-dark);
+  border-color: var(--color-accent-dark);
+  color: #FFFFFF;
+}
+
+.button--secondary {
+  background-color: var(--color-surface);
+  border-color: var(--color-border-strong);
+  color: var(--color-text);
+}
+
+.button--secondary:hover {
+  background-color: var(--color-accent-soft);
+  border-color: var(--color-accent);
+  color: var(--color-accent-dark);
+}
+
+/* Card di sintesi in copertina */
+.profile-card {
+  padding: 24px;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+}
+
+.profile-card__label {
+  margin: 0 0 14px;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+.facts-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+}
+
+.fact-tile {
+  padding: 13px 14px;
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+}
+
+.fact-tile dt {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+  margin-bottom: 3px;
+}
+
+.fact-tile dd {
+  margin: 0;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+/* Griglia scaletta in copertina */
+.cover__outline {
+  list-style: none;
+  margin: 48px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.cover__outline a {
+  display: grid;
+  gap: 3px;
+  height: 100%;
+  padding: 16px 18px;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  text-decoration: none;
+  color: var(--color-text);
+  box-shadow: var(--shadow-sm);
+  transition: border-color var(--duration) ease, transform var(--duration) ease, box-shadow var(--duration) ease;
+}
+
+.cover__outline a:hover {
+  border-color: var(--color-accent);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+  color: var(--color-text);
+}
+
+.cover__outline-num {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--color-terracotta);
+}
+
+.cover__outline strong {
+  font-size: 1rem;
+  font-weight: 650;
+}
+
+.cover__outline span:last-child {
+  font-size: 0.86rem;
+  color: var(--color-muted);
+}
+
+
+/* =============================================================
+   8. COMPONENTI: TABELLE DATI, TIMELINE, SCHEDE PROGETTO, DETAILS
+   ============================================================= */
+
+/* Elenco etichetta → valore */
+.facts {
+  margin: 18px 0 0;
+  border-top: 1px solid var(--color-border);
+}
+
+.facts__row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 4px;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.facts dt {
+  font-size: 0.88rem;
+  font-weight: 650;
+  color: var(--color-muted);
+}
+
+.facts dd {
+  margin: 0;
+}
+
+/* Scheda laterale sticky (i-Labs e WhizzKids) */
+.side-card {
+  padding: 22px;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.side-facts {
+  display: grid;
+  gap: 14px;
+  margin: 0 0 20px;
+}
+
+.side-facts dt {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+  margin-bottom: 2px;
+}
+
+.side-facts dd {
+  margin: 0;
+  font-size: 0.92rem;
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+.side-card__link {
+  width: 100%;
+}
+
+/* Timeline essenziale (Sezione 2) */
+.timeline {
+  position: relative;
+  list-style: none;
+  margin: 24px 0 0;
+  padding: 0 0 0 30px;
+  display: grid;
+  gap: 26px;
+}
+
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 7px;
+  top: 8px;
+  bottom: 8px;
+  width: 2px;
+  background-color: var(--color-border-strong);
+}
+
+.timeline__item {
+  position: relative;
+}
+
+.timeline__dot {
+  position: absolute;
+  left: -30px;
+  top: 5px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background-color: var(--color-surface);
+  border: 3px solid var(--color-accent);
+}
+
+.timeline__date {
+  margin: 0 0 2px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--color-terracotta);
+}
+
+.timeline__title {
+  margin: 0 0 4px;
+  font-size: 1.05rem;
+}
+
+.timeline__item p:last-child {
+  font-size: 0.94rem;
+  color: var(--color-muted);
+  margin: 0;
+}
+
+/* Tag monospace per ambiti e tecnologie */
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 0;
+}
+
+.tag-list li {
+  padding: 3px 9px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1.45;
+  color: var(--color-text);
+  background-color: var(--color-surface-alt);
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+}
+
+/* Scheda progetto (i 4 FSL e The Way Of The Warrior) */
+.project-card {
+  margin-top: 28px;
+  padding: 26px;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.project-card__head h4,
+.project-card__head h3 {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: 1.55rem;
+  margin-bottom: 10px;
+}
+
+.project-card__desc {
+  margin-bottom: 4px;
+  color: var(--color-muted);
+}
+
+/* Pannello semplice (usato per il corso B2) */
+.card-panel {
+  padding: 26px;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.card-panel h3 {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: 1.5rem;
+}
+
+.card-panel__text {
+  margin-top: 18px;
+}
+
+/* Elenco sintetico dei punti chiave dentro le card */
+.check-list {
+  list-style: none;
+  margin: 20px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.check-list li {
+  position: relative;
+  padding-left: 1.35em;
+  font-size: 0.96rem;
+}
+
+.check-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.65em;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--color-accent);
+}
+
+/* Pannello a scomparsa per i dettagli tecnici (ottimo in orale) */
+.project-details {
+  margin-top: 20px;
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.project-details summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 0;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--color-accent);
+  cursor: pointer;
+  list-style: none;
+}
+
+.project-details summary::-webkit-details-marker {
+  display: none;
+}
+
+.project-details summary::after {
+  content: "+";
+  font-family: var(--font-mono);
+  font-size: 1.1rem;
+  font-weight: 400;
+  color: var(--color-terracotta);
+}
+
+.project-details[open] summary::after {
+  content: "−";
+}
+
+.project-details__body {
+  padding: 0 0 16px;
+  font-size: 0.94rem;
+  color: var(--color-muted);
+}
+
+.project-card__media {
+  margin-top: 22px;
+}
+
+.project-card__links {
+  display: grid;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+/* Blocchi affiancati per concetti/tutor/impressioni */
+.points {
+  display: grid;
+  gap: 24px 36px;
+  margin-top: 24px;
+}
+
+.points p {
+  font-size: 0.95rem;
+  color: var(--color-muted);
+}
+
+
+/* =============================================================
+   9. SEGNAPOSTO IMMAGINI, LOGHI E LINK
+   Quando inserisci un'immagine, sostituisci .media-slot__frame
+   con <img class="media-slot__img ratio-..."> mantenendo la classe
+   di proporzione.
+   ============================================================= */
+.media-slot {
+  margin: 0;
+}
+
+.media-slot__frame {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  width: 100%;
+  padding: 14px;
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--color-muted);
+  background-color: var(--color-slot-bg);
+  border: 1.5px dashed var(--color-slot-border);
+  border-radius: var(--radius);
+}
+
+.media-slot__frame strong {
+  color: var(--color-text);
+  font-weight: 600;
+}
+
+.media-slot__img {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  background-color: var(--color-slot-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+}
+
+.media-slot figcaption {
+  margin-top: 8px;
+  font-size: 0.83rem;
+  line-height: 1.45;
+  color: var(--color-muted);
+}
+
+.ratio-16x9  { aspect-ratio: 16 / 9; }
+.ratio-16x10 { aspect-ratio: 16 / 10; }
+.ratio-4x3   { aspect-ratio: 4 / 3; }
+
+/* Segnaposto logo dentro le schede sticky */
+.logo-slot {
+  display: grid;
+  place-items: center;
+  height: 76px;
+  margin-bottom: 18px;
+  padding: 10px;
+  font-size: 0.8rem;
+  font-family: var(--font-mono);
+  color: var(--color-muted);
+  text-align: center;
+  background-color: var(--color-slot-bg);
+  border: 1.5px dashed var(--color-slot-border);
+  border-radius: var(--radius-sm);
+}
+
+.logo-img {
+  width: 100%;
+  max-width: 180px;
+  aspect-ratio: 3 / 2;
+  object-fit: contain;
+  margin-bottom: 18px;
+  padding: 12px;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-forest); /* adatto anche a loghi chiari */
+}
+
+/* Griglia foto asimmetrica (1 larga sopra + 2 sotto) */
+.photo-grid {
+  display: grid;
+  gap: 14px;
+}
+
+.photo-grid--mt {
+  margin-top: 26px;
+}
+
+/* Link esterni */
+.links {
+  display: grid;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.link-slot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 13px 16px;
+  color: var(--color-text);
+  text-decoration: none;
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  transition: border-color var(--duration) ease, background-color var(--duration) ease;
+}
+
+.link-slot:hover {
+  color: var(--color-text);
+  background-color: var(--color-surface);
+  border-color: var(--color-accent);
+}
+
+.link-slot__title {
+  font-weight: 600;
+  font-size: 0.94rem;
+}
+
+.link-slot__status {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--color-accent);
+  white-space: nowrap;
+}
+
+/* Variante ancora da compilare */
+.link-slot--vuoto {
+  background-color: var(--color-slot-bg);
+  border: 1.5px dashed var(--color-slot-border);
+  cursor: default;
+}
+
+.link-slot--vuoto:hover {
+  background-color: var(--color-slot-bg);
+  border-color: var(--color-slot-border);
+}
+
+.link-slot--vuoto .link-slot__status {
+  color: var(--color-muted);
+  font-style: italic;
+}
+
+
+/* =============================================================
+   10. FASCIA FUTURO E FOOTER
+   ============================================================= */
+.future-band {
+  padding: 36px;
+  border-radius: var(--radius-lg);
+  background-color: var(--color-forest);
+  color: var(--color-on-forest);
+}
+
+.future-band__eyebrow {
+  margin: 0 0 8px;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--color-on-forest-muted);
+}
+
+.future-band h3 {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(1.55rem, 2.8vw, 2.1rem);
+  color: var(--color-on-forest);
+  margin-bottom: 14px;
+}
+
+.future-band p {
+  color: var(--color-on-forest-muted);
+  max-width: 64ch;
+}
+
+.future-band strong {
+  color: var(--color-on-forest);
+}
+
+.footer {
+  padding: 34px 0 46px;
+  border-top: 1px solid var(--color-border);
+  font-size: 0.88rem;
+  color: var(--color-muted);
+}
+
+.footer__inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px 24px;
+}
+
+.footer p {
+  margin: 0;
+}
+
+
+/* =============================================================
+   11. MEDIA QUERY RESPONSIVE
+   ============================================================= */
+@media (min-width: 640px) {
+  .facts__row {
+    grid-template-columns: 10.5rem 1fr;
+    gap: 24px;
+  }
+
+  .cover__outline {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .photo-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .photo-grid__wide {
+    grid-column: 1 / -1;
+  }
+
+  .photo-grid--3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .links,
+  .project-card__links {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .points {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .points__wide {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 860px) {
+  .cover__grid {
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.9fr);
+    gap: 48px;
+  }
+
+  .cover__outline {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .cover__outline-wide {
+    grid-column: span 2;
+  }
+
+  .two-col {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: 48px;
+  }
+
+  /* Colonna dati fissa mentre scorrono progetti e approfondimenti */
+  .split-layout {
+    grid-template-columns: 17.5rem minmax(0, 1fr);
+    gap: 44px;
+  }
+
+  .split-layout__side {
+    position: sticky;
+    top: calc(var(--topbar-height) + 24px);
+  }
+
+  .section {
+    padding: 96px 0;
+  }
+}
+
+@media (max-width: 520px) {
+  .container {
+    padding: 0 16px;
+  }
+
+  .topbar {
+    padding: 0 14px;
+  }
+
+  .topbar__name {
+    display: none;
+  }
+
+  .section {
+    padding: 60px 0;
+  }
+
+  .project-card,
+  .card-panel,
+  .future-band {
+    padding: 20px;
+  }
+
+  .facts-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* =============================================================
+   12. MOVIMENTO RIDOTTO E STAMPA
+   ============================================================= */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  .topbar,
+  .sidebar,
+  .overlay,
+  .skip-link,
+  .cover__actions {
+    display: none;
+  }
+
+  main {
+    padding-top: 0;
+  }
+
+  .cover {
+    min-height: auto;
+  }
+
+  .section {
+    padding: 28px 0;
+  }
+
+  .project-card,
+  .card-panel,
+  .side-card,
+  .future-band {
+    box-shadow: none;
+    break-inside: avoid;
+  }
+
+  .future-band {
+    background: #FFFFFF;
+    color: #000000;
+    border: 1px solid #000000;
+  }
+
+  .future-band h3,
+  .future-band p,
+  .future-band strong,
+  .future-band__eyebrow {
+    color: #000000;
+  }
+}
+
+/* =============================================================
+   13. SCHEDE COMPETENZE, CARD CV E PAGINA CURRICULUM
+   ============================================================= */
+.skills-grid {
+  display: grid;
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.skill-card {
+  padding: 20px;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+}
+
+.skill-card h4 {
+  font-size: 1.02rem;
+  margin-bottom: 6px;
+}
+
+.skill-card p {
+  font-size: 0.9rem;
+  color: var(--color-muted);
+  margin-bottom: 12px;
+}
+
+/* Card scura del CV in #chi-sono */
+.cv-card {
+  display: grid;
+  gap: 20px;
+  align-items: center;
+  padding: 30px 32px;
+  border-radius: var(--radius-lg);
+  background-color: var(--color-forest);
+  color: var(--color-on-forest);
+  box-shadow: var(--shadow-sm);
+}
+
+.cv-card__eyebrow {
+  margin: 0 0 6px;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--color-on-forest-muted);
+}
+
+.cv-card h3 {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(1.45rem, 2.5vw, 1.85rem);
+  color: var(--color-on-forest);
+  margin-bottom: 8px;
+}
+
+.cv-card p:last-child {
+  font-size: 0.95rem;
+  color: var(--color-on-forest-muted);
+  margin: 0;
+}
+
+.cv-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.cv-btn-light {
+  background-color: var(--color-on-forest);
+  border-color: var(--color-on-forest);
+  color: var(--color-text);
+}
+
+.cv-btn-light:hover {
+  background-color: #FFFFFF;
+  border-color: #FFFFFF;
+  color: var(--color-text);
+}
+
+.cv-btn-outline {
+  background-color: transparent;
+  border-color: rgba(242, 244, 238, 0.42);
+  color: var(--color-on-forest);
+}
+
+.cv-btn-outline:hover {
+  background-color: rgba(242, 244, 238, 0.12);
+  border-color: var(--color-on-forest);
+  color: #FFFFFF;
+}
+
+/* Pagina dedicata curriculum.html */
+.cv-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.cv-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 16px;
+  padding: 12px 20px;
+  background-color: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.cv-topbar__title {
+  margin: 0;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--color-text);
+}
+
+.cv-topbar__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.cv-main {
+  flex: 1;
+  display: flex;
+  padding-top: 0;
+  background-color: var(--color-slot-bg);
+}
+
+.cv-viewer {
+  width: 100%;
+  min-height: calc(100vh - 66px);
+  border: 0;
+  display: block;
+}
+
+.cv-fallback {
+  max-width: 520px;
+  margin: auto;
+  padding: 40px 24px;
+  text-align: center;
+}
+
+.cv-fallback h1 {
+  font-size: 2rem;
+  margin-bottom: 12px;
+}
+
+.cv-fallback .cover__actions {
+  justify-content: center;
+}
+
+@media (min-width: 640px) {
+  .skills-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 860px) {
+  .cv-card {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 32px;
+  }
+
+  .cv-card__actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+@media (max-width: 520px) {
+  .cv-card {
+    padding: 22px 20px;
+  }
+
+  .cv-topbar__title {
+    order: 3;
+    width: 100%;
+  }
+}
+
+@media print {
+  .cv-card {
+    background: #FFFFFF;
+    color: #000000;
+    border: 1px solid #000000;
+    box-shadow: none;
+    break-inside: avoid;
+  }
+
+  .cv-card h3,
+  .cv-card p,
+  .cv-card__eyebrow {
+    color: #000000;
+  }
+
+  .cv-card__actions {
+    display: none;
+  }
+}
+
+/* =============================================================
+   14. STRUTTURA MULTIPAGINA E NAVIGAZIONE PRECEDENTE / SUCCESSIVA
+   ============================================================= */
+.section--first {
+  border-top: none;
+  padding-top: 56px;
+}
+
+.page-pager {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  margin-top: 56px;
+  padding-top: 32px;
+  border-top: 1px solid var(--color-border);
+}
+
+.page-pager__link {
+  display: grid;
+  gap: 4px;
+  padding: 16px 20px;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  color: var(--color-text);
+  text-decoration: none;
+  box-shadow: var(--shadow-sm);
+  transition: border-color var(--duration) ease, transform var(--duration) ease, box-shadow var(--duration) ease;
+}
+
+.page-pager__link:hover {
+  border-color: var(--color-accent);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+  color: var(--color-text);
+}
+
+.page-pager__link small {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--color-terracotta);
+}
+
+.page-pager__link strong {
+  font-size: 1.02rem;
+  font-weight: 650;
+}
+
+@media (min-width: 640px) {
+  .cover__outline--4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .page-pager {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .page-pager__next {
+    grid-column: 2;
+    text-align: right;
+  }
+}
+
+@media (max-width: 520px) {
+  .section--first {
+    padding-top: 40px;
+  }
+}
+
+@media print {
+  .page-pager {
+    display: none;
+  }
+}
+
+/* Variante per loghi su sfondo bianco (es. i-Labs Industry) */
+.logo-img--light {
+  max-width: 100%;
+  aspect-ratio: auto;
+  padding: 8px 10px;
+  background-color: #FFFFFF;
+  border: 1px solid var(--color-border);
+}
+
+/* Variante a tutta larghezza per loghi orizzontali su sfondo scuro (es. WhizzKids) */
+.logo-img--banner {
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  padding: 0;
+  object-fit: cover;
+  object-position: center;
+  background-color: #000000;
+  border: none;
+}
+
+/* Mantiene in vista la parte bassa delle foto verticali (bus, persone e monumento) */
+.ratio-4x5 { aspect-ratio: 4 / 5; }
+.img-pos-bottom { object-position: center bottom; }
+
+/* Mostra l'intero screenshot dentro ratio-16x9 senza tagliare scritte o icone ai bordi */
+.img-contain-dark {
+  object-fit: contain;
+  object-position: center;
+  background-color: #0b0e17;
+}

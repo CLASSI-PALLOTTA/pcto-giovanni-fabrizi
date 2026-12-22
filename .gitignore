@@ -1,0 +1,10 @@
+# Foto originali non usate dal sito
+*.HEIC
+*.heic
+
+# File di sistema ed editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.claude/

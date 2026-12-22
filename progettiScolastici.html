@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Progetti scolastici — Giovanni Fabrizi</title>
+  <meta name="description" content="The Way Of The Warrior, videogioco 2D in C# e Windows Forms.">
+
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <script src="src/app.js" defer></script>
+</head>
+<body>
+
+  <a class="skip-link" href="#contenuto">Vai al contenuto</a>
+
+  <header class="topbar">
+    <button class="menu-toggle" type="button"
+            aria-controls="sidebar" aria-expanded="false"
+            aria-label="Apri il menu delle pagine">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <span>Menu</span>
+    </button>
+
+    <p class="topbar__current">
+      <span class="topbar__name">Giovanni Fabrizi · </span>
+      <span data-current-section>Progetti scolastici</span>
+    </p>
+  </header>
+
+  <div class="overlay" aria-hidden="true"></div>
+
+  <aside class="sidebar" id="sidebar" aria-label="Indice delle pagine">
+    <div class="sidebar__header">
+      <p class="sidebar__title">Indice</p>
+      <button class="sidebar__close" type="button" aria-label="Chiudi il menu">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <span>Chiudi</span>
+      </button>
+    </div>
+
+    <nav aria-label="Pagine del sito">
+      <ol class="sidebar__nav">
+        <li>
+          <a class="sidebar__link" href="index.html" data-label="Inizio e chi sono">
+            <span class="sidebar__num">01</span>
+            <span>Inizio e chi sono</span>
+          </a>
+        </li>
+        <li>
+          <a class="sidebar__link" href="fsl.html" data-label="Formazione Scuola Lavoro">
+            <span class="sidebar__num">02</span>
+            <span>Formazione Scuola Lavoro</span>
+          </a>
+        </li>
+        <li>
+          <a class="sidebar__link" href="extra.html" data-label="Attività extra-scolastiche">
+            <span class="sidebar__num">03</span>
+            <span>Attività extra-scolastiche</span>
+          </a>
+        </li>
+        <li>
+          <a class="sidebar__link is-active" href="progettiScolastici.html" data-label="Progetti scolastici" aria-current="page">
+            <span class="sidebar__num">04</span>
+            <span>Progetti scolastici</span>
+          </a>
+        </li>
+        <li>
+          <a class="sidebar__link" href="futuro.html" data-label="Attività personali e futuro">
+            <span class="sidebar__num">05</span>
+            <span>Attività personali e futuro</span>
+          </a>
+        </li>
+      </ol>
+    </nav>
+
+    <p class="sidebar__footer">Premi <kbd>Esc</kbd> per chiudere il menu.</p>
+  </aside>
+
+
+  <main id="contenuto" tabindex="-1">
+
+    <section class="section section--first" id="progettiScolastici" tabindex="-1" aria-labelledby="titolo-scolastici">
+      <div class="container">
+        <header class="section__head">
+          <p class="eyebrow">Progetti di classe</p>
+          <h1 id="titolo-scolastici">Progetti scolastici</h1>
+          <p class="lead">
+            Tra i lavori fatti a scuola, porto questo videogioco realizzato in terza superiore
+            perché è stato il primo progetto completo sviluppato da zero senza usare motori grafici.
+          </p>
+        </header>
+
+        <article class="project-card">
+          <header class="project-card__head">
+            <p class="eyebrow">Informatica, classe 3ª · Aprile 2025 (a.s. 2024/2025) · con Lorenzo Borzì</p>
+            <h2 class="h3-serif">The Way Of The Warrior</h2>
+            <p class="project-card__desc">
+              Videogioco d'azione 2D a piattaforme sviluppato in coppia con Lorenzo Borzì:
+              il giocatore controlla un samurai che affronta ondate di nemici e, dopo averne
+              sconfitti dieci, il boss finale.
+            </p>
+            <ul class="tag-list" aria-label="Tecnologie usate">
+              <li>C#</li>
+              <li>.NET Framework</li>
+              <li>Windows Forms</li>
+              <li>Visual Studio</li>
+            </ul>
+          </header>
+
+          <ul class="check-list">
+            <li>Comandi semplici: <code>A</code> e <code>D</code> per muoversi, <code>Spazio</code> per saltare, tasto sinistro del mouse per attaccare, <code>Esc</code> per la pausa.</li>
+            <li>Nemici generati casualmente da destra o da sinistra che inseguono il giocatore; dopo dieci nemici entra il boss finale.</li>
+            <li>Due pozioni casuali durante la partita: una ricarica parte della vita e una aumenta la velocità per dieci secondi.</li>
+            <li>Include menu iniziale, schermata istruzioni, menu di pausa e schermata finale con il numero di nemici sconfitti.</li>
+          </ul>
+
+          <details class="project-details">
+            <summary>Come è stato scritto il codice e cosa ho imparato</summary>
+            <div class="project-details__body">
+              <p>
+                Il gioco non usa motori grafici: gravità, salto, collisioni con le piattaforme,
+                colpi e animazioni sono scritti a mano. Ogni animazione è una sequenza di immagini
+                gestita tramite timer (con le versioni specchiate per le due direzioni), mentre
+                l'attacco usa una hitbox invisibile posizionata davanti al samurai.
+              </p>
+              <p>
+                Questo progetto mi ha aiutato a usare C# e Windows Forms in modo più pratico:
+                coordinare più timer contemporaneamente, cambiare le immagini a schermo e collegare
+                tra loro più form tramite tasti e pulsanti.
+              </p>
+            </div>
+          </details>
+
+          <div class="project-card__media photo-grid">
+            <figure class="media-slot">
+              <img class="media-slot__img ratio-16x9 img-contain-dark" loading="lazy" width="872" height="536"
+                 src="assets/img/MenuTheWayOfTheWarrior.jpg"
+                   alt="Menu iniziale di The Way Of The Warrior con il logo del gioco, il pulsante Inizia partita e le icone istruzioni e uscita">
+              <figcaption>Menu iniziale</figcaption>
+            </figure>
+            <figure class="media-slot">
+              <img class="media-slot__img ratio-16x9 img-contain-dark" loading="lazy" width="1186" height="612"
+                 src="assets/img/PartitaTheWayOfTheWarrior.jpg"
+                   alt="Schermata di gioco di The Way Of The Warrior con il samurai al centro, un nemico a destra, due piattaforme laterali, il contatore Nemici sconfitti in alto a sinistra e la barra della vita verde in basso">
+              <figcaption>Una partita in corso (contatore nemici e barra della vita)</figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <nav class="page-pager" aria-label="Navigazione tra le pagine">
+          <a class="page-pager__link" href="extra.html">
+            <small>← Pagina precedente</small>
+            <strong>Attività extra-scolastiche</strong>
+          </a>
+          <a class="page-pager__link page-pager__next" href="futuro.html">
+            <small>Pagina successiva →</small>
+            <strong>Attività personali e futuro</strong>
+          </a>
+        </nav>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p>Giovanni Fabrizi — Classe 5ª Informatica, IIS Marconi Pieralisi, Jesi · Esame di Stato 2027</p>
+      <a href="https://github.com/CLASSI-PALLOTTA/pcto-giovanni-fabrizi" target="_blank" rel="noopener">Codice del sito ↗</a>
+      <a href="#contenuto">Torna su ↑</a>
+    </div>
+  </footer>
+
+</body>
+</html>

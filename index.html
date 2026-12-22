@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Giovanni Fabrizi — Esame di Stato 2026/2027</title>
+  <meta name="description" content="Portfolio di Giovanni Fabrizi, studente di Informatica all'IIS Marconi Pieralisi di Jesi, per l'Esame di Stato 2026/2027.">
+
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <script src="src/app.js" defer></script>
+</head>
+<body>
+
+  <a class="skip-link" href="#contenuto">Vai al contenuto</a>
+
+  <!-- BARRA SUPERIORE FISSA -->
+  <header class="topbar">
+    <button class="menu-toggle" type="button"
+            aria-controls="sidebar" aria-expanded="false"
+            aria-label="Apri il menu delle pagine">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <span>Menu</span>
+    </button>
+
+    <p class="topbar__current">
+      <span class="topbar__name">Giovanni Fabrizi · </span>
+      <span data-current-section>Inizio e chi sono</span>
+    </p>
+  </header>
+
+  <div class="overlay" aria-hidden="true"></div>
+
+  <!-- MENU LATERALE A SCOMPARSA (5 pagine) -->
+  <aside class="sidebar" id="sidebar" aria-label="Indice delle pagine">
+    <div class="sidebar__header">
+      <p class="sidebar__title">Indice</p>
+      <button class="sidebar__close" type="button" aria-label="Chiudi il menu">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <span>Chiudi</span>
+      </button>
+    </div>
+
+    <nav aria-label="Pagine del sito">
+      <ol class="sidebar__nav">
+        <li>
+          <a class="sidebar__link is-active" href="index.html" data-label="Inizio e chi sono" aria-current="page">
+            <span class="sidebar__num">01</span>
+            <span>Inizio e chi sono</span>
+          </a>
+        </li>
+        <li>
+          <a class="sidebar__link" href="fsl.html" data-label="Formazione Scuola Lavoro">
+            <span class="sidebar__num">02</span>
+            <span>Formazione Scuola Lavoro</span>
+          </a>
+        </li>
+        <li>
+          <a class="sidebar__link" href="extra.html" data-label="Attività extra-scolastiche">
+            <span class="sidebar__num">03</span>
+            <span>Attività extra-scolastiche</span>
+          </a>
+        </li>
+        <li>
+          <a class="sidebar__link" href="progettiScolastici.html" data-label="Progetti scolastici">
+            <span class="sidebar__num">04</span>
+            <span>Progetti scolastici</span>
+          </a>
+        </li>
+        <li>
+          <a class="sidebar__link" href="futuro.html" data-label="Attività personali e futuro">
+            <span class="sidebar__num">05</span>
+            <span>Attività personali e futuro</span>
+          </a>
+        </li>
+      </ol>
+    </nav>
+
+    <p class="sidebar__footer">Premi <kbd>Esc</kbd> per chiudere il menu.</p>
+  </aside>
+
+
+  <main id="contenuto" tabindex="-1">
+
+    <!-- COPERTINA -->
+    <section class="section cover" id="inizio" tabindex="-1" aria-labelledby="titolo-inizio">
+      <div class="container">
+        <div class="cover__grid">
+          <div class="cover__main">
+            <p class="eyebrow">Esame di Stato · a.s. 2026/2027</p>
+            <h1 id="titolo-inizio">Giovanni Fabrizi</h1>
+            <p class="cover__subtitle">Classe 5ª ITIS Informatica — IIS Marconi Pieralisi, Jesi</p>
+            <p class="cover__intro">
+              Una raccolta ordinata dei cinque anni di superiori, delle esperienze pratiche
+              in azienda e all'estero e della direzione che voglio prendere dopo il diploma.
+            </p>
+
+            <div class="cover__actions">
+              <a class="button button--primary" href="#chi-sono">Leggi chi sono ↓</a>
+              <button class="button button--secondary" type="button" data-open-menu>Apri l'indice</button>
+            </div>
+          </div>
+
+          <aside class="profile-card" aria-label="Dati principali">
+            <p class="profile-card__label">In breve</p>
+            <dl class="facts-grid">
+              <div class="fact-tile">
+                <dt>Istituto</dt>
+                <dd>IIS Marconi Pieralisi</dd>
+              </div>
+              <div class="fact-tile">
+                <dt>Indirizzo</dt>
+                <dd>Informatica (5ª)</dd>
+              </div>
+              <div class="fact-tile">
+                <dt>Inglese</dt>
+                <dd>Cambridge B2</dd>
+              </div>
+              <div class="fact-tile">
+                <dt>Dopo il diploma</dt>
+                <dd>Fisioterapia</dd>
+              </div>
+            </dl>
+          </aside>
+        </div>
+
+        <!-- Collegamenti diretti alle altre 4 pagine -->
+        <ol class="cover__outline cover__outline--4" aria-label="Le altre pagine del sito">
+          <li>
+            <a href="fsl.html">
+              <span class="cover__outline-num">02</span>
+              <strong>Formazione Scuola Lavoro</strong>
+              <span>i-Labs Industry · 4 progetti reali</span>
+            </a>
+          </li>
+          <li>
+            <a href="extra.html">
+              <span class="cover__outline-num">03</span>
+              <strong>Attività extra-scolastiche</strong>
+              <span>Corso B2 ed Erasmus+ a Dublino</span>
+            </a>
+          </li>
+          <li>
+            <a href="progettiScolastici.html">
+              <span class="cover__outline-num">04</span>
+              <strong>Progetti scolastici</strong>
+              <span>The Way Of The Warrior (C#)</span>
+            </a>
+          </li>
+          <li>
+            <a href="futuro.html">
+              <span class="cover__outline-num">05</span>
+              <strong>Attività personali e futuro</strong>
+              <span>Basket, palestra, Fisioterapia e link utili</span>
+            </a>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+
+    <!-- CHI SONO E PERCORSO -->
+    <section class="section" id="chi-sono" tabindex="-1" aria-labelledby="titolo-chi-sono">
+      <div class="container">
+        <header class="section__head">
+          <p class="eyebrow">Punto 1 · Presentazione</p>
+          <h2 id="titolo-chi-sono">Chi sono e percorso</h2>
+          <p class="lead">
+            Ho 18 anni e frequento il quinto anno di Informatica all'IIS Marconi Pieralisi
+            di Jesi. Tra studio, progetti pratici e allenamenti quotidiani ho costruito un
+            percorso concreto, che oggi voglio raccontare partendo dalle basi.
+          </p>
+        </header>
+
+        <div class="two-col">
+          <div>
+            <h3>Il mio profilo</h3>
+            <p>
+              Lo sport occupa da sempre una parte centrale delle mie giornate: gioco a basket
+              e vado in palestra con regolarità. Conciliare verifiche, scadenze scolastiche e
+              allenamenti quasi tutti i giorni mi ha abituato alla costanza, a organizzare il
+              tempo senza ridurmi all'ultimo e a lavorare bene in gruppo, ascoltando punti di
+              vista diversi e portando avanti la mia parte di responsabilità.
+            </p>
+            <p>
+              Dal 2022, all'IIS Marconi Pieralisi, il percorso tecnico mi ha dato una visione
+              completa di come funziona un sistema informatico: dall'hardware e dai primi
+              circuiti di elettronica di base (resistenze, LED, pulsanti e Arduino in C++)
+              alle basi di Assembly, fino alla programmazione vera e propria in C, C# con Windows Forms, Java e Python.
+              Accanto al codice ho imparato a creare e gestire macchine virtuali, a configurare
+              reti con Cisco Packet Tracer e a progettare siti e basi di dati con HTML, CSS,
+              JavaScript, HTML5 Canvas e SQL.
+            </p>
+            <p>
+              Fuori dall'aula ho messo queste capacità alla prova in contesti reali: con la
+              certificazione di inglese Cambridge B2 (<em>First Certificate</em>) e il mese
+              di Erasmus+ a Dublino, poi nei due periodi di Formazione Scuola Lavoro a i-Labs
+              Industry insieme a Lorenzo Federici, dove ho usato stack moderni e strumenti di
+              intelligenza artificiale a supporto dello sviluppo. Anche se dopo la maturità
+              punto a Fisioterapia, dall'informatica mi porto via il metodo e l'abitudine ad
+              affrontare problemi nuovi con ordine.
+            </p>
+          </div>
+
+          <figure class="media-slot">
+            <img class="media-slot__img ratio-4x3" loading="lazy" width="1600" height="1200"
+                 src="assets/img/FotoScuola_IISMarconiPieralisi.jpeg"
+                 alt="Facciata e ingresso principale dell'IIS Marconi Pieralisi di Jesi">
+            <figcaption>Ingresso dell'IIS Marconi Pieralisi di Jesi</figcaption>
+          </figure>
+        </div>
+
+        <div class="block block--ruled">
+          <h3>Competenze tecniche</h3>
+          <div class="skills-grid">
+            <article class="skill-card">
+              <h4>Linguaggi e programmazione</h4>
+              <p>Basi del corso di Informatica, dalla logica procedurale fino agli oggetti e ai processi.</p>
+              <ul class="tag-list">
+                <li>C</li>
+                <li>C#</li>
+                <li>.NET Framework</li>
+                <li>Windows Forms</li>
+                <li>Java</li>
+                <li>Python</li>
+                <li>Assembly (basi)</li>
+              </ul>
+            </article>
+
+            <article class="skill-card">
+              <h4>Web e database</h4>
+              <p>Pagine web statiche e interattive, grafica 2D su browser e basi di dati relazionali.</p>
+              <ul class="tag-list">
+                <li>HTML</li>
+                <li>CSS</li>
+                <li>JavaScript</li>
+                <li>HTML5 Canvas</li>
+                <li>SQL</li>
+              </ul>
+            </article>
+
+            <article class="skill-card">
+              <h4>Sistemi, reti e hardware</h4>
+              <p>Simulazioni di rete, macchine virtuali, circuiti di base (resistenze, LED, pulsanti) e hardware/software PC.</p>
+              <ul class="tag-list">
+                <li>Cisco Packet Tracer</li>
+                <li>Macchine virtuali</li>
+                <li>Elettronica di base</li>
+                <li>C++ / Arduino</li>
+                <li>Hardware e software</li>
+              </ul>
+            </article>
+
+            <article class="skill-card">
+              <h4>Strumenti usati in FSL</h4>
+              <p>Tecnologie introdotte lavorando sui quattro progetti in i-Labs Industry con Lorenzo Federici.</p>
+              <ul class="tag-list">
+                <li>TypeScript</li>
+                <li>React</li>
+                <li>Next.js</li>
+                <li>Supabase</li>
+                <li>PostgreSQL</li>
+                <li>Tesseract.js</li>
+                <li>ESP32 / ESP-NOW</li>
+                <li>PlatformIO</li>
+                <li>M5Unified</li>
+                <li>pandas</li>
+                <li>python-telegram-bot</li>
+                <li>Git / GitHub</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+
+        <div class="block block--ruled">
+          <h3>Lingue e competenze trasversali</h3>
+          <dl class="facts">
+            <div class="facts__row">
+              <dt>Lingue</dt>
+              <dd>
+                Italiano (madrelingua) · Inglese B2 — <em>First Certificate in English</em>
+                (Grade C, punteggio 169 · <a href="certificato-b2.html" target="_blank" rel="noopener">apri certificato ↗</a>)
+              </dd>
+            </div>
+            <div class="facts__row">
+              <dt>Trasversali</dt>
+              <dd>Comunicazione e lavoro di squadra (progetti scolastici e basket), gestione dei gruppi, organizzazione tra studio e allenamenti quotidiani, autonomia e <em>problem solving</em></dd>
+            </div>
+            <div class="facts__row">
+              <dt>Competenze digitali</dt>
+              <dd>Livello avanzato in elaborazione informazioni, comunicazione, creazione di contenuti, sicurezza e risoluzione dei problemi</dd>
+            </div>
+            <div class="facts__row">
+              <dt>Altro</dt>
+              <dd>Patente di guida B</dd>
+            </div>
+          </dl>
+        </div>
+
+        <!-- Spazio Curriculum Vitae (apre curriculum.html in nuova scheda) -->
+        <div class="cv-card block" aria-labelledby="titolo-cv">
+          <div class="cv-card__content">
+            <p class="cv-card__eyebrow">Documento completo</p>
+            <h3 id="titolo-cv">Curriculum Vitae</h3>
+            <p>
+              Apri la versione completa del mio Curriculum Vitae (in inglese, formato PDF di 3 pagine)
+              con istruzione, esperienze a i-Labs Industry e Dublino, competenze tecniche e certificazione B2.
+              Si apre in una nuova scheda senza uscire da questa pagina.
+            </p>
+          </div>
+          <div class="cv-card__actions">
+            <a class="button cv-btn-light" href="curriculum.html" target="_blank" rel="noopener">
+              Apri il CV in una nuova pagina ↗
+            </a>
+            <a class="button cv-btn-outline" href="documenti/Fabrizi_Giovanni_CV.pdf" download="Fabrizi_Giovanni_CV.pdf">
+              Scarica PDF
+            </a>
+          </div>
+        </div>
+
+        <div class="block block--ruled">
+          <h3>Le tappe principali in ordine</h3>
+          <ol class="timeline">
+            <li class="timeline__item">
+              <span class="timeline__dot" aria-hidden="true"></span>
+              <p class="timeline__date">24 gennaio 2025 · 3ª superiore</p>
+              <h4 class="timeline__title">Certificazione Cambridge B2</h4>
+              <p>Esame <em>First Certificate</em> ad Ancona, dopo il corso pomeridiano di preparazione offerto dalla scuola.</p>
+            </li>
+            <li class="timeline__item">
+              <span class="timeline__dot" aria-hidden="true"></span>
+              <p class="timeline__date">Aprile 2025 · 3ª superiore</p>
+              <h4 class="timeline__title">The Way Of The Warrior</h4>
+              <p>Primo videogioco completo in C# e Windows Forms, sviluppato con Lorenzo Borzì.</p>
+            </li>
+            <li class="timeline__item">
+              <span class="timeline__dot" aria-hidden="true"></span>
+              <p class="timeline__date">18 maggio – inizio giugno 2026</p>
+              <h4 class="timeline__title">1° periodo FSL a i-Labs Industry</h4>
+              <p>Inizio del percorso in azienda a Jesi in coppia con Lorenzo Federici e sviluppo di <em>SgrunfRunner</em> per Sarnano Comix 2026.</p>
+            </li>
+            <li class="timeline__item">
+              <span class="timeline__dot" aria-hidden="true"></span>
+              <p class="timeline__date">3 luglio – 2 agosto 2026</p>
+              <h4 class="timeline__title">Erasmus+ a Dublino (WhizzKids)</h4>
+              <p>Un mese come Teaching Assistant all'University College Dublin, affiancando ragazzi su HTML, CSS e Python.</p>
+            </li>
+            <li class="timeline__item">
+              <span class="timeline__dot" aria-hidden="true"></span>
+              <p class="timeline__date">7 – 18 settembre 2026</p>
+              <h4 class="timeline__title">2° periodo FSL a i-Labs Industry</h4>
+              <p>Rientro in azienda sempre con Lorenzo Federici per il <em>Gestionale personale</em>, insieme agli altri progetti condivisi nel percorso (<em>Sarnano Comix Quest</em> e <em>iLabs Ultron</em>).</p>
+            </li>
+          </ol>
+        </div>
+
+        <nav class="page-pager" aria-label="Navigazione tra le pagine">
+          <a class="page-pager__link page-pager__next" href="fsl.html">
+            <small>Pagina successiva →</small>
+            <strong>Formazione Scuola Lavoro</strong>
+          </a>
+        </nav>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p>Giovanni Fabrizi — Classe 5ª Informatica, IIS Marconi Pieralisi, Jesi · Esame di Stato 2027</p>
+      <a href="https://github.com/CLASSI-PALLOTTA/pcto-giovanni-fabrizi" target="_blank" rel="noopener">Codice del sito ↗</a>
+      <a href="#inizio">Torna all'inizio ↑</a>
+    </div>
+  </footer>
+
+</body>
+</html>
