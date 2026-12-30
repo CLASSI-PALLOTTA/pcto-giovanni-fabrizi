@@ -50,3 +50,7 @@ git push
 
 Sfondi di terzi visibili negli screenshot di SgrunfRunner: *Warped City* (Ansimuz),
 *Night City* (Stext25), *Ancient Forest* (Sismodyn).
+
+## Note
+
+La cartella del progetto è stata rinominata da `Sito_PCTO` a `Fabrizi_SitoPCTO`, con il cognome dello studente.
